@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Permet au site d'être responsive sur téléphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Découverte éducative de la ville d'El Haouaria en Tunisie — plages, nature, festival de la fauconnerie, gastronomie et histoire." />
+  <link rel="icon" href="favicon.ico" />
+  <title>El Haouaria 🌊 - Découvrons notre ville !</title>
+
+  <!-- Lien vers notre feuille de style -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Polices Google : Fredoka One (titres amusants) + Nunito (texte lisible) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+
+  <!-- ========================================
+       BARRE DE NAVIGATION
+  ======================================== -->
+  <nav class="navbar">
+    <!-- Logo / nom du site -->
+    <div class="logo">🌊 El Haouaria</div>
+
+    <!-- Bouton hamburger (visible seulement sur mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Liste des liens de navigation -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">🏠 Accueil</a></li>
+      <li><a href="#histoire">🏛️ Histoire</a></li>
+      <li><a href="#plages">🏖️ Plages</a></li>
+      <li><a href="#nature">🌿 Nature</a></li>
+      <li><a href="#festival">🎶 Festival</a></li>
+      <li><a href="#gastronomie">🍽️ Cuisine</a></li>
+      <li><a href="#galerie">📸 Galerie</a></li>
+      <li><a href="#saviez-vous">⭐ Le saviez-vous ?</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ========================================
+       SECTION 1 : ACCUEIL / HERO
+  ======================================== -->
+  <section class="hero" id="accueil">
+    <!-- Émojis décoratifs flottants -->
+    <div class="floating-emojis">
+      <span class="emoji-float">🌊</span>
+      <span class="emoji-float">☀️</span>
+      <span class="emoji-float">🐚</span>
+      <span class="emoji-float">🦅</span>
+      <span class="emoji-float">🌸</span>
+    </div>
+
+    <!-- Contenu principal du héro -->
+    <div class="hero-content">
+      <h1 class="hero-title">Bienvenue à<br />El Haouaria ! 🌊</h1>
+      <p class="hero-subtitle">
+        Découvre cette belle ville de Tunisie ☀️<br />
+        Plages, montagnes, nature et festivals !
+      </p>
+
+      <!-- Bouton principal -->
+      <a href="#plages" class="btn btn-primary">
+        Explore maintenant 🚀
+      </a>
+
+      <!-- Badge drapeau tunisien -->
+      <div class="tunisia-badge">🇹🇳 Tunisie</div>
+    </div>
+
+    <!-- Vague décorative en bas -->
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+          d="M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z"
+          fill="#ffffff"
+        />
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 2 : HISTOIRE & CARTE
+  ======================================== -->
+  <section class="section section-histoire" id="histoire">
+    <div class="section-header">
+      <h2 class="section-title">🏛️ Histoire &amp; Carte</h2>
+      <p class="section-subtitle">Une ville millénaire au bout du Cap Bon</p>
+    </div>
+
+    <p class="histoire-intro">
+      El Haouaria, blottie à la pointe nord-est du Cap Bon, est l'une des plus anciennes cités côtières
+      de Tunisie. Connue des Romains il y a plus de 2 000 ans, la ville a traversé les siècles en gardant
+      son âme méditerranéenne. Aujourd'hui, elle accueille pêcheurs, randonneurs et voyageurs du monde entier.
+    </p>
+
+    <!-- Timeline historique -->
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">200 av. J.-C.</div>
+          <h4>🏛️ L'Ère Romaine</h4>
+          <p>Les Romains exploitent les carrières de grès doré de Ras el-Dimaas pour bâtir Carthage et leurs grandes cités.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">7ème siècle</div>
+          <h4>🌙 L'Ère Arabe</h4>
+          <p>L'arrivée des Arabes transforme la région. La ville prend son nom actuel d'origine berbère signifiant "les blancs".</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">1967</div>
+          <h4>🦅 Le Premier Festival</h4>
+          <p>Naissance du Festival de la Fauconnerie, qui deviendra l'un des événements culturels les plus uniques au monde.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Aujourd'hui</div>
+          <h4>🌊 La Ville Moderne</h4>
+          <p>El Haouaria attire des milliers de visiteurs pour ses plages, ses oiseaux migrateurs et ses festivals.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mini carte OpenStreetMap -->
+    <div class="map-wrapper">
+      <iframe
+        title="Carte d'El Haouaria, Tunisie"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=10.95%2C37.02%2C11.08%2C37.09&layer=mapnik&marker=37.0501%2C11.0085"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 3 : LES PLAGES
+  ======================================== -->
+  <section class="section section-plages" id="plages">
+    <!-- Titre de la section -->
+    <div class="section-header">
+      <h2 class="section-title">🏖️ Les Plages</h2>
+      <p class="section-subtitle">Des eaux bleues et du sable doré !</p>
+    </div>
+
+    <!-- 3 cartes de plages -->
+    <div class="cards-grid">
+
+      <!-- Carte 1 -->
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img
+            src="images/plage1.jpg"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80'"
+            alt="Plage de sable doré à El Haouaria"
+            class="card-img"
+            loading="lazy"
+          />
+          <span class="card-badge">🌟 Populaire</span>
+        </div>
+        <div class="card-body">
+          <h3>🏖️ Plage du Sable Doré</h3>
+          <p>Un sable fin et doré parfait pour jouer et se reposer !</p>
+        </div>
+      </div>
+
+      <!-- Carte 2 -->
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img
+            src="images/plage2.jpg"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80'"
+            alt="Mer bleue cristalline"
+            class="card-img"
+            loading="lazy"
+          />
+          <span class="card-badge">💙 Mer cristalline</span>
+        </div>
+        <div class="card-body">
+          <h3>💙 La Mer Bleue</h3>
+          <p>Une eau claire et bleue, idéale pour nager et plonger !</p>
+        </div>
+      </div>
+
+      <!-- Carte 3 -->
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img
+            src="images/plage3.jpg"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=600&q=80'"
+            alt="Coucher de soleil sur la plage"
+            class="card-img"
+            loading="lazy"
+          />
+          <span class="card-badge">🌅 Magnifique</span>
+        </div>
+        <div class="card-body">
+          <h3>🌅 La Plage du Coucher</h3>
+          <p>Des couchers de soleil magnifiques à couper le souffle !</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 3 : MONTAGNES ET NATURE
+  ======================================== -->
+  <section class="section section-nature" id="nature">
+    <div class="section-header">
+      <h2 class="section-title">🌿 Montagnes & Nature</h2>
+      <p class="section-subtitle">Des paysages sauvages et magnifiques !</p>
+    </div>
+
+    <!-- Disposition en deux colonnes sur grand écran -->
+    <div class="nature-grid">
+
+      <!-- Bloc : Montagnes -->
+      <div class="nature-card nature-card--mountain">
+        <img
+          src="images/montagne.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80'"
+          alt="Montagnes d'El Haouaria"
+          class="nature-img"
+          loading="lazy"
+        />
+        <div class="nature-text">
+          <h3>⛰️ Les Montagnes</h3>
+          <p>
+            El Haouaria est entourée de collines verdoyantes.<br />
+            Parfait pour les randonnées et les aventures !
+          </p>
+          <span class="tag">🥾 Randonnée</span>
+          <span class="tag">📸 Photos</span>
+        </div>
+      </div>
+
+      <!-- Bloc : Oiseaux -->
+      <div class="nature-card nature-card--birds">
+        <img
+          src="images/oiseaux.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1444464666168-49d633b86797?w=700&q=80'"
+          alt="Oiseaux migrateurs à El Haouaria"
+          class="nature-img"
+          loading="lazy"
+        />
+        <div class="nature-text">
+          <h3>🦅 Les L'Éperviers</h3>
+          <p>
+            Chaque printemps, des milliers d'oiseaux migrateurs
+            s'arrêtent à El Haouaria. Un spectacle incroyable !
+          </p>
+          <span class="tag">🐦 Migration</span>
+          <span class="tag">🔭 Observation</span>
+        </div>
+      </div>
+
+      <!-- Bloc : Grottes -->
+      <div class="nature-card nature-card--cave">
+        <img
+          src="images/grotte.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518562180175-34a163b1a9a6?w=700&q=80'"
+          alt="Grottes mystérieuses"
+          class="nature-img"
+          loading="lazy"
+        />
+        <div class="nature-text">
+          <h3>🕳️ Les Grottes</h3>
+          <p>
+            Des grottes mystérieuses creusées dans la roche.
+            Les Romains y taillaient des pierres il y a 2000 ans !
+          </p>
+          <span class="tag">🏛️ Histoire</span>
+          <span class="tag">🔦 Exploration</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 4 : FESTIVAL SEF
+  ======================================== -->
+  <section class="section section-festival" id="festival">
+    <div class="section-header">
+      <h2 class="section-title">🎶 Le Festival Sef</h2>
+      <p class="section-subtitle">Musique, tradition et beaucoup de joie !</p>
+    </div>
+
+    <!-- Carte festival -->
+    <div class="festival-card">
+      <div class="festival-img-wrapper">
+        <img
+          src="images/festival.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80'"
+          alt="Festival Sef - fête et musique"
+          class="festival-img"
+          loading="lazy"
+        />
+        <!-- Overlay décoratif -->
+        <div class="festival-overlay">
+          <span class="festival-emoji">🎉</span>
+          <span class="festival-emoji">🥁</span>
+          <span class="festival-emoji">💃</span>
+          <span class="festival-emoji">🎺</span>
+        </div>
+      </div>
+
+      <!-- Informations du festival -->
+      <div class="festival-info">
+        <div class="festival-fact">
+          <span class="fact-icon">📅</span>
+          <div>
+            <strong>Quand ?</strong>
+            <p>Chaque été à El Haouaria</p>
+          </div>
+        </div>
+        <div class="festival-fact">
+          <span class="fact-icon">🎯</span>
+          <div>
+            <strong>Quoi ?</strong>
+            <p>Musique, danse et traditions tunisiennes</p>
+          </div>
+        </div>
+        <div class="festival-fact">
+          <span class="fact-icon">👨‍👩‍👧‍👦</span>
+          <div>
+            <strong>Pour qui ?</strong>
+            <p>Toute la famille, enfants et adultes !</p>
+          </div>
+        </div>
+        <div class="festival-fact">
+          <span class="fact-icon">🏆</span>
+          <div>
+            <strong>Spécial ?</strong>
+            <p>Le festival de la fauconnerie, unique au monde !</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 6 : GASTRONOMIE
+  ======================================== -->
+  <section class="section section-gastronomie" id="gastronomie">
+    <div class="section-header">
+      <h2 class="section-title">🍽️ Gastronomie</h2>
+      <p class="section-subtitle">Les saveurs authentiques d'El Haouaria !</p>
+    </div>
+
+    <div class="food-grid">
+
+      <div class="food-card">
+        <span class="food-emoji">🐟</span>
+        <h3>Poisson Grillé</h3>
+        <p>Du port à l'assiette ! Le poisson frais grillé au charbon est la fierté des restaurateurs locaux.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-emoji">🥚</span>
+        <h3>Brik à l'Oeuf</h3>
+        <p>Croustillante feuille de brick farcie d'un oeuf et de thon — une explosion de saveurs tunisiennes !</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-emoji">🌶️</span>
+        <h3>Ojja Merguez</h3>
+        <p>Oeufs brouillés avec des merguez épicées et des poivrons — un plat chaud et réconfortant.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-emoji">🥗</span>
+        <h3>Salade Mechouia</h3>
+        <p>Poivrons et tomates grillés mixés avec de l'huile d'olive et du citron. Fraîche et délicieuse !</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-emoji">🍯</span>
+        <h3>Makroud</h3>
+        <p>Gâteau traditionnel aux dattes et à la semoule, trempé dans du miel parfumé à l'eau de fleur d'oranger.</p>
+      </div>
+
+      <div class="food-card">
+        <span class="food-emoji">🍲</span>
+        <h3>Chorba</h3>
+        <p>Soupe traditionnelle tunisienne aux légumes et à l'agneau, épicée et nourrissante.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 7 : GALERIE PHOTOS
+  ======================================== -->
+  <section class="section section-galerie" id="galerie">
+    <div class="section-header">
+      <h2 class="section-title">📸 Galerie Photos</h2>
+      <p class="section-subtitle">Des images magnifiques d'El Haouaria !</p>
+    </div>
+
+    <!-- Grille de photos -->
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img
+          src="images/plage1.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80'"
+          alt="Plage ensoleillée"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🏖️ La plage</div>
+      </div>
+
+      <div class="gallery-item gallery-item--large">
+        <img
+          src="images/plage2.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?w=500&q=80'"
+          alt="Mer bleue"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">💙 La mer</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="images/oiseaux.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1444464666168-49d633b86797?w=500&q=80'"
+          alt="Oiseaux en vol"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🦅 Les oiseaux</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="images/montagne.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80'"
+          alt="Montagnes vertes"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">⛰️ Les montagnes</div>
+      </div>
+
+      <div class="gallery-item gallery-item--large">
+        <img
+          src="images/festival.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=500&q=80'"
+          alt="Festival de musique"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🎶 Le festival</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="images/grotte.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518562180175-34a163b1a9a6?w=500&q=80'"
+          alt="Grottes historiques"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🕳️ Les grottes</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="images/plage3.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=500&q=80'"
+          alt="Coucher de soleil"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🌅 Le coucher</div>
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="images/nature.jpg"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520454974749-a39b9a39a28b?w=500&q=80'"
+          alt="Paysage naturel"
+          loading="lazy"
+        />
+        <div class="gallery-overlay">🌿 La nature</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 8 : EL HAOUARIA EN CHIFFRES
+  ======================================== -->
+  <section class="section section-statistiques" id="statistiques">
+    <div class="section-header">
+      <h2 class="section-title">📊 En Chiffres</h2>
+      <p class="section-subtitle">Quelques chiffres pour mieux connaître El Haouaria !</p>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat-item">
+        <span class="stat-icon">👥</span>
+        <span class="stat-number" data-target="7000" data-suffix="">0</span>
+        <span class="stat-label">Habitants</span>
+      </div>
+
+      <div class="stat-item">
+        <span class="stat-icon">🛣️</span>
+        <span class="stat-number" data-target="100" data-suffix=" km">0</span>
+        <span class="stat-label">de Tunis</span>
+      </div>
+
+      <div class="stat-item">
+        <span class="stat-icon">📅</span>
+        <span class="stat-number" data-target="2000" data-suffix="+">0</span>
+        <span class="stat-label">Ans d'Histoire</span>
+      </div>
+
+      <div class="stat-item">
+        <span class="stat-icon">🦅</span>
+        <span class="stat-number" data-target="50" data-suffix="+">0</span>
+        <span class="stat-label">Espèces d'Oiseaux</span>
+      </div>
+
+      <div class="stat-item">
+        <span class="stat-icon">🏖️</span>
+        <span class="stat-number" data-target="3" data-suffix="">0</span>
+        <span class="stat-label">Belles Plages</span>
+      </div>
+
+      <div class="stat-item">
+        <span class="stat-icon">☀️</span>
+        <span class="stat-number" data-target="300" data-suffix="">0</span>
+        <span class="stat-label">Jours de Soleil / An</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       SECTION 9 : LE SAVIEZ-VOUS ?
+  ======================================== -->
+  <section class="section section-facts" id="saviez-vous">
+    <div class="section-header">
+      <h2 class="section-title">⭐ Le saviez-vous ?</h2>
+      <p class="section-subtitle">Des faits amusants sur El Haouaria !</p>
+    </div>
+
+    <!-- Grille de faits amusants -->
+    <div class="facts-grid">
+
+      <div class="fact-card fact-card--blue">
+        <span class="fact-number">📍</span>
+        <h3>La position</h3>
+        <p>El Haouaria est à la pointe nord-est de la Tunisie, au bout du cap Bon !</p>
+      </div>
+
+      <div class="fact-card fact-card--yellow">
+        <span class="fact-number">🦅</span>
+        <h3>Les rapaces</h3>
+        <p>Des milliers de faucons et d'aigles passent ici chaque printemps !</p>
+      </div>
+
+      <div class="fact-card fact-card--pink">
+        <span class="fact-number">🏛️</span>
+        <h3>L'histoire romaine</h3>
+        <p>Les Romains venaient chercher de la pierre ici il y a plus de 2000 ans !</p>
+      </div>
+
+      <div class="fact-card fact-card--green">
+        <span class="fact-number">🌊</span>
+        <h3>La mer Méditerranée</h3>
+        <p>La ville est entourée par la belle mer Méditerranée !</p>
+      </div>
+
+      <div class="fact-card fact-card--orange">
+        <span class="fact-number">🌡️</span>
+        <h3>Le climat</h3>
+        <p>El Haouaria a un super climat chaud et ensoleillé presque toute l'année !</p>
+      </div>
+
+      <div class="fact-card fact-card--purple">
+        <span class="fact-number">🎣</span>
+        <h3>La pêche</h3>
+        <p>Les pêcheurs locaux partent chaque matin attraper du poisson frais !</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================
+       BOUTON "RETOUR EN HAUT"
+  ======================================== -->
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">
+    ⬆️
+  </button>
+
+
+  <!-- ========================================
+       FOOTER
+  ======================================== -->
+  <footer class="footer">
+    <div class="footer-waves">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path
+          d="M0,60 C200,0 400,120 600,60 C800,0 1000,120 1200,60 L1200,0 L0,0 Z"
+          fill="#4FC3F7"
+          opacity="0.3"
+        />
+      </svg>
+    </div>
+
+    <div class="footer-content">
+      <!-- Logo footer -->
+      <div class="footer-logo">🌊 El Haouaria</div>
+
+      <!-- Description -->
+      <p class="footer-desc">
+        Un site éducatif sur la belle ville d'El Haouaria en Tunisie 🇹🇳
+      </p>
+
+      <!-- Liens rapides -->
+      <div class="footer-links">
+        <a href="#plages">🏖️ Plages</a>
+        <a href="#nature">🌿 Nature</a>
+        <a href="#festival">🎶 Festival</a>
+        <a href="#galerie">📸 Galerie</a>
+      </div>
+
+      <!-- Séparateur -->
+      <hr class="footer-divider" />
+
+      <!-- Crédit élèves -->
+      <p class="footer-credit">
+        🎓 Projet éducatif réalisé par des élèves passionnés<br />
+        <span>El Haouaria, Tunisie 🇹🇳 — 2026</span>
+      </p>
+
+      <!-- Émojis décoratifs -->
+      <div class="footer-emojis">
+        🌊 🐚 ☀️ 🦅 🌸 🐠 🏖️ ⭐
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Écran de chargement (disparaît quand la page est prête) -->
+  <div id="loader">
+    <div class="loader-spinner"></div>
+    🌊 Chargement...
+  </div>
+
+  <!-- Lien vers notre script JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

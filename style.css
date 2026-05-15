@@ -1,0 +1,1352 @@
+/* ================================================
+   STYLE.CSS — Site éducatif : El Haouaria
+   Design coloré et amusant pour lycéens
+   ================================================ */
+
+
+/* ----------------------------------------
+   1. VARIABLES DE COULEURS
+   Changez ces valeurs pour modifier les couleurs !
+---------------------------------------- */
+:root {
+  --bleu:       #4FC3F7;   /* Bleu ciel */
+  --bleu-fonce: #0288D1;   /* Bleu foncé */
+  --jaune:      #FFD54F;   /* Jaune soleil */
+  --rose:       #F48FB1;   /* Rose bonbon */
+  --vert:       #81C784;   /* Vert nature */
+  --orange:     #FFB74D;   /* Orange chaud */
+  --violet:     #CE93D8;   /* Violet doux */
+  --blanc:      #FFFFFF;   /* Blanc pur */
+  --gris-clair: #F5F7FA;   /* Gris très clair */
+  --texte:      #333333;   /* Couleur du texte */
+  --ombre:      rgba(0, 0, 0, 0.15);
+}
+
+
+/* ----------------------------------------
+   2. RÉINITIALISATION ET BASE
+   Règles de base pour tous les éléments
+---------------------------------------- */
+*, *::before, *::after {
+  /* Le box-sizing facilite les calculs de taille */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Défilement doux entre les sections */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Police principale : Nunito (lisible et amicale) */
+  font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;
+  color: var(--texte);
+  background-color: var(--blanc);
+  overflow-x: hidden; /* Évite le défilement horizontal */
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;  /* Les images ne dépassent jamais leur conteneur */
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* ----------------------------------------
+   3. BARRE DE NAVIGATION
+---------------------------------------- */
+.navbar {
+  position: fixed;         /* Reste en haut même en faisant défiler */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;           /* Au-dessus de tout le reste */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
+  box-shadow: 0 2px 15px var(--ombre);
+}
+
+/* Logo dans la navigation */
+.logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.6rem;
+  color: var(--blanc);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Liens de navigation (bureau) */
+.nav-links {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.nav-links li a {
+  color: var(--blanc);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 20px;
+  transition: background 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+
+/* Animation au survol des liens */
+.nav-links li a:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+/* Bouton hamburger (caché sur bureau) */
+.hamburger {
+  display: none;           /* Visible seulement sur mobile */
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* Les 3 barres du hamburger */
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: var(--blanc);
+  border-radius: 3px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Animation quand le menu est ouvert */
+.hamburger.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ----------------------------------------
+   4. SECTION HÉRO (ACCUEIL)
+---------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100vh;        /* Prend toute la hauteur de l'écran */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+
+  /* Image de fond avec un voile sombre pour lisibilité */
+  background:
+    linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  padding: 6rem 1.5rem 4rem;
+}
+
+/* Émojis flottants décoratifs */
+.floating-emojis {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;  /* Ne bloque pas les clics */
+}
+
+.emoji-float {
+  position: absolute;
+  font-size: 2.5rem;
+  animation: floatAnim 4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* Positions des émojis flottants */
+.emoji-float:nth-child(1) { top: 15%; left: 8%;  animation-delay: 0s;   font-size: 2rem; }
+.emoji-float:nth-child(2) { top: 20%; right: 10%; animation-delay: 0.8s; font-size: 3rem; }
+.emoji-float:nth-child(3) { bottom: 30%; left: 5%; animation-delay: 1.5s; font-size: 2.2rem; }
+.emoji-float:nth-child(4) { top: 40%; right: 5%;  animation-delay: 2s;   font-size: 2.5rem; }
+.emoji-float:nth-child(5) { bottom: 20%; right: 15%; animation-delay: 0.5s; font-size: 1.8rem; }
+
+/* Animation de flottement */
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* Contenu du héro */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem); /* Taille adaptative */
+  color: var(--blanc);
+  text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  animation: slideDown 0.8s ease forwards;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  animation: slideDown 0.8s ease 0.2s both;
+}
+
+/* Vague SVG en bas du héro */
+.wave-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+}
+
+.wave-bottom svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+  animation: waveMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-30px); }
+}
+
+/* Animation d'apparition de haut en bas */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ----------------------------------------
+   5. BOUTONS
+---------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;        /* Bouton très arrondi */
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: slideDown 0.8s ease 0.4s both;
+}
+
+.btn-primary {
+  background: var(--jaune);
+  color: #333;
+  box-shadow: 0 6px 20px rgba(255, 213, 79, 0.5);
+}
+
+/* Animation au survol du bouton */
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 213, 79, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+
+/* ----------------------------------------
+   6. SECTIONS COMMUNES
+---------------------------------------- */
+.section {
+  padding: 5rem 1.5rem;
+}
+
+/* En-tête de chaque section (titre + sous-titre) */
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  font-weight: 600;
+}
+
+
+/* ----------------------------------------
+   7. SECTION PLAGES — CARTES
+---------------------------------------- */
+.section-plages {
+  background: var(--gris-clair);
+}
+
+.section-plages .section-title { color: var(--bleu-fonce); }
+
+/* Grille de 3 cartes */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Chaque carte */
+.card {
+  background: var(--blanc);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px var(--ombre);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Animation au survol des cartes */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.card-img-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* L'image remplit le conteneur */
+  transition: transform 0.4s;
+}
+
+/* Zoom de l'image au survol */
+.card:hover .card-img {
+  transform: scale(1.08);
+}
+
+/* Badge coloré sur les cartes */
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--jaune);
+  color: #333;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.card-body {
+  padding: 1.2rem 1.4rem 1.6rem;
+}
+
+.card-body h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--bleu-fonce);
+  margin-bottom: 0.5rem;
+}
+
+.card-body p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+
+/* ----------------------------------------
+   8. SECTION NATURE
+---------------------------------------- */
+.section-nature {
+  background: linear-gradient(180deg, #e8f5e9 0%, #f1f8e9 100%);
+}
+
+.section-nature .section-title { color: #388E3C; }
+
+/* Grille nature (1 ou 3 colonnes selon la taille) */
+.nature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nature-card {
+  background: var(--blanc);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px var(--ombre);
+  transition: transform 0.3s;
+}
+
+.nature-card:hover {
+  transform: translateY(-6px);
+}
+
+.nature-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.nature-card:hover .nature-img {
+  transform: scale(1.05);
+}
+
+.nature-text {
+  padding: 1.2rem 1.4rem 1.5rem;
+}
+
+.nature-text h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  color: #388E3C;
+  margin-bottom: 0.5rem;
+}
+
+.nature-text p {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 0.8rem;
+}
+
+/* Petits tags colorés */
+.tag {
+  display: inline-block;
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 15px;
+  margin: 0.2rem 0.1rem;
+  border: 2px solid #A5D6A7;
+}
+
+
+/* ----------------------------------------
+   9. SECTION FESTIVAL
+---------------------------------------- */
+.section-festival {
+  background: linear-gradient(160deg, #FFF3E0, #FFF9C4);
+}
+
+.section-festival .section-title { color: #E65100; }
+
+/* Carte principale du festival */
+.festival-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: var(--blanc);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px var(--ombre);
+}
+
+.festival-img-wrapper {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.festival-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.festival-img-wrapper:hover .festival-img {
+  transform: scale(1.05);
+}
+
+/* Émojis flottants sur l'image du festival */
+.festival-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+}
+
+.festival-emoji {
+  font-size: 2.5rem;
+  animation: floatAnim 3s ease-in-out infinite;
+}
+.festival-emoji:nth-child(2) { animation-delay: 0.5s; }
+.festival-emoji:nth-child(3) { animation-delay: 1s; }
+.festival-emoji:nth-child(4) { animation-delay: 1.5s; }
+
+/* Zone d'informations du festival */
+.festival-info {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.festival-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: #FFF3E0;
+  border-radius: 15px;
+  border-left: 4px solid var(--orange);
+}
+
+.fact-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.festival-fact strong {
+  display: block;
+  font-size: 1rem;
+  color: #E65100;
+  margin-bottom: 0.2rem;
+}
+
+.festival-fact p {
+  font-size: 0.9rem;
+  color: #555;
+  margin: 0;
+}
+
+
+/* ----------------------------------------
+   10. SECTION GALERIE
+---------------------------------------- */
+.section-galerie {
+  background: linear-gradient(180deg, #E3F2FD, #E8EAF6);
+}
+
+.section-galerie .section-title { color: var(--bleu-fonce); }
+
+/* Grille de photos style "masonry" */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 220px);
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Les grandes photos prennent 2 colonnes */
+.gallery-item--large {
+  grid-column: span 2;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--ombre);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Zoom au survol des photos de galerie */
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Texte qui apparaît au survol */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,50,100,0.7), transparent);
+  color: var(--blanc);
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+
+/* ----------------------------------------
+   11. SECTION LE SAVIEZ-VOUS
+---------------------------------------- */
+.section-facts {
+  background: linear-gradient(160deg, #F3E5F5, #EDE7F6);
+}
+
+.section-facts .section-title { color: #6A1B9A; }
+
+/* Grille de 6 cartes de faits */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Carte d'un fait */
+.fact-card {
+  border-radius: 20px;
+  padding: 1.8rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 5px 20px var(--ombre);
+  transition: transform 0.3s;
+}
+
+.fact-card:hover {
+  transform: translateY(-6px) rotate(1deg);
+}
+
+.fact-number {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.fact-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.fact-card p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Couleurs différentes pour chaque carte */
+.fact-card--blue   { background: #E3F2FD; }
+.fact-card--blue h3 { color: var(--bleu-fonce); }
+
+.fact-card--yellow  { background: #FFFDE7; }
+.fact-card--yellow h3 { color: #F57F17; }
+
+.fact-card--pink    { background: #FCE4EC; }
+.fact-card--pink h3 { color: #880E4F; }
+
+.fact-card--green   { background: #E8F5E9; }
+.fact-card--green h3 { color: #1B5E20; }
+
+.fact-card--orange  { background: #FFF3E0; }
+.fact-card--orange h3 { color: #E65100; }
+
+.fact-card--purple  { background: #F3E5F5; }
+.fact-card--purple h3 { color: #4A148C; }
+
+
+/* ----------------------------------------
+   12. BOUTON RETOUR EN HAUT
+---------------------------------------- */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--bleu);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0;               /* Caché par défaut */
+  pointer-events: none;
+  z-index: 900;
+}
+
+/* Visible quand on fait défiler vers le bas */
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: scale(1.15) translateY(-4px);
+}
+
+
+/* ----------------------------------------
+   13. FOOTER
+---------------------------------------- */
+.footer {
+  background: linear-gradient(160deg, #0077b6, #023e8a);
+  color: var(--blanc);
+  position: relative;
+  overflow: hidden;
+  padding-top: 40px;
+}
+
+.footer-waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  line-height: 0;
+}
+
+.footer-waves svg {
+  width: 100%;
+  height: 60px;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1rem 1.5rem 2.5rem;
+}
+
+.footer-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.footer-desc {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--blanc);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.3s;
+}
+
+.footer-links a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin: 1.5rem 0;
+}
+
+.footer-credit {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+
+.footer-credit span {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.footer-emojis {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.3rem;
+  opacity: 0.8;
+}
+
+
+/* ----------------------------------------
+   14. RESPONSIVE MOBILE
+   Ces règles s'appliquent sur les petits écrans
+---------------------------------------- */
+
+/* Tablettes (max 900px) */
+@media (max-width: 900px) {
+  .festival-card {
+    grid-template-columns: 1fr; /* Une colonne sur tablette */
+  }
+
+  .festival-img-wrapper {
+    height: 280px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .gallery-item--large {
+    grid-column: span 1;
+  }
+}
+
+/* Téléphones (max 600px) */
+@media (max-width: 600px) {
+
+  /* Navbar mobile */
+  .hamburger {
+    display: flex;  /* Affiche le bouton hamburger */
+  }
+
+  /* Menu de navigation caché par défaut sur mobile */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 1rem 0;
+    /* Cache le menu en le déplaçant hors de l'écran */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  /* Quand le menu est ouvert */
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .nav-links li a {
+    font-size: 1rem;
+    padding: 0.8rem 2rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Sections */
+  .section {
+    padding: 3rem 1rem;
+  }
+
+  /* Galerie sur mobile : 1 colonne pour éviter l'effet trop serré */
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  /* Cartes de plages : 1 colonne sur mobile */
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Faits : 1 colonne sur mobile */
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Nature : 1 colonne sur mobile */
+  .nature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .festival-info {
+    padding: 1rem;
+  }
+
+  .back-to-top {
+    bottom: 1rem;
+    right: 1rem;
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+}
+
+
+/* ----------------------------------------
+   15. ÉCRAN DE CHARGEMENT (LOADER)
+---------------------------------------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0077b6, #48cae4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  z-index: 99999;
+  font-family: 'Fredoka One', cursive;
+  color: var(--blanc);
+  gap: 1rem;
+  transition: opacity 0.5s ease;
+}
+
+/* Cercle de chargement animé */
+.loader-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ----------------------------------------
+   16. BADGE TUNISIE (HÉRO)
+---------------------------------------- */
+.tunisia-badge {
+  display: inline-block;
+  margin-top: 1.2rem;
+  background: var(--blanc);
+  color: #d32f2f;
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  animation: slideDown 0.8s ease 0.6s both;
+  letter-spacing: 0.03em;
+}
+
+
+/* ----------------------------------------
+   17. CLASSES CSS (DEPUIS JS)
+   Ces styles étaient injectés via JS —
+   ils vivent maintenant directement ici.
+---------------------------------------- */
+.animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.nav-links a.nav-active {
+  background: rgba(255, 255, 255, 0.35) !important;
+  font-weight: 800;
+}
+
+
+/* ----------------------------------------
+   18. LIGHTBOX (GALERIE PHOTOS)
+---------------------------------------- */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox.active {
+  display: flex;
+}
+
+#lightbox-overlay {
+  position: relative;
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 15px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+}
+
+#lightbox-close {
+  background: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: transform 0.2s;
+}
+
+#lightbox-close:hover {
+  transform: scale(1.05);
+}
+
+
+/* ----------------------------------------
+   19. FOCUS CLAVIER VISIBLE
+---------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ----------------------------------------
+   20. SECTION HISTOIRE & CARTE
+---------------------------------------- */
+.section-histoire {
+  background: linear-gradient(180deg, #E3F2FD 0%, #E8EAF6 100%);
+}
+
+.section-histoire .section-title { color: #0277BD; }
+
+.histoire-intro {
+  max-width: 780px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #444;
+  line-height: 1.85;
+}
+
+/* Ligne verticale de la timeline */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--bleu), var(--violet));
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: calc(50% + 2.5rem);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.timeline-item:nth-child(even) {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: calc(50% + 2.5rem);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 1.1rem;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--bleu-fonce);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px var(--bleu);
+  z-index: 1;
+}
+
+.timeline-content {
+  background: white;
+  border-radius: 15px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 4px 15px var(--ombre);
+  max-width: 360px;
+  transition: transform 0.3s;
+}
+
+.timeline-content:hover {
+  transform: translateY(-4px);
+}
+
+.timeline-date {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: var(--bleu-fonce);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-content h4 {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-content p {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Iframe OpenStreetMap */
+.map-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px var(--ombre);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 350px;
+  border: none;
+  display: block;
+}
+
+
+/* ----------------------------------------
+   21. SECTION GASTRONOMIE
+---------------------------------------- */
+.section-gastronomie {
+  background: linear-gradient(160deg, #FFF8E1, #FFF3E0);
+}
+
+.section-gastronomie .section-title { color: #BF360C; }
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.food-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 5px 20px var(--ombre);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-top: 4px solid var(--orange);
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.food-emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.food-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.25rem;
+  color: #BF360C;
+  margin-bottom: 0.5rem;
+}
+
+.food-card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+
+/* ----------------------------------------
+   22. SECTION STATISTIQUES ANIMÉES
+---------------------------------------- */
+.section-statistiques {
+  background: linear-gradient(160deg, #0D47A1, #1565C0);
+}
+
+.section-statistiques .section-title  { color: white; }
+.section-statistiques .section-subtitle { color: rgba(255, 255, 255, 0.85); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 2.5rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  text-align: center;
+  color: white;
+}
+
+.stat-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.stat-number {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--jaune);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-label {
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.9;
+  display: block;
+}
+
+
+/* ----------------------------------------
+   23. ACCESSIBILITÉ — MOUVEMENT RÉDUIT
+---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ----------------------------------------
+   24. RESPONSIVE — HAMBURGER (960px)
+   Le menu bascule en hamburger sous 960px
+   pour accueillir confortablement 8 liens.
+---------------------------------------- */
+@media (max-width: 960px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 1rem 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 999;
+  }
+
+  .nav-links.open {
+    transform: translateX(0);
+  }
+
+  .nav-links li a {
+    font-size: 1rem;
+    padding: 0.8rem 2rem;
+    width: 100%;
+    text-align: center;
+    border-radius: 0;
+  }
+}
+
+
+/* ----------------------------------------
+   25. RESPONSIVE — NOUVELLES SECTIONS
+---------------------------------------- */
+@media (max-width: 900px) {
+  /* Timeline en colonne unique sur tablette */
+  .timeline::before {
+    left: 1.5rem;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-left: 4.5rem;
+    padding-right: 0;
+  }
+
+  .timeline-dot {
+    left: 1.5rem;
+  }
+
+  .timeline-content {
+    max-width: 100%;
+  }
+
+  .map-wrapper iframe {
+    height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .map-wrapper iframe {
+    height: 220px;
+  }
+}
